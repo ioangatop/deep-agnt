@@ -31,9 +31,11 @@ def bm25_scores(query, docs, k1=1.5, b=0.75):
             if tf == 0:
                 continue
 
+            # rare words will have more weight
             df = sum(term in d for d in docs)
-
             idf = math.log(1 + (n_docs - df + 0.5) / (df + 0.5))
+
+            # lower the score of lengthy saturated docs
             saturated_tf = tf * (k1 + 1) / (tf + k1 * length_norm)
 
             score += saturated_tf * idf
